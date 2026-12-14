@@ -7,6 +7,7 @@ const app = express();
 const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const morgan = require("morgan");
+const authCtrl = require("./controller/auth");
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI);
@@ -22,9 +23,10 @@ app.use(express.static("public"));
 app.use(morgan("dev"));
 
 // ---------------- ROUTES ------------------- //
-app.get("/", (req, res) => {
-  res.render("home.ejs");
-});
+app.get("/", authCtrl.home);
+app.get("/auth/sign-up", authCtrl.showSignUpForm);
+app.post("/auth/sign-up", authCtrl.signUp);
+app.get("/auth/sign-in", authCtrl.showSignInForm);
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
